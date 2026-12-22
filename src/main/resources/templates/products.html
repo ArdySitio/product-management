@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/head :: head('Products')}"></head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand">Product Management</span>
+        <div>
+            <span id="currentUser" class="navbar-text me-3"></span>
+            <button id="logoutButton" class="btn btn-outline-light btn-sm" type="button">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <div id="alert" class="alert d-none" role="alert"></div>
+
+    <form id="searchForm" class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input class="form-control" name="name" placeholder="Search by name" aria-label="Name">
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="minPrice" type="number" min="0" step="0.01"
+                   placeholder="Min price" aria-label="Minimum price">
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" name="maxPrice" type="number" min="0" step="0.01"
+                   placeholder="Max price" aria-label="Maximum price">
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Search</button>
+            <button class="btn btn-outline-secondary" type="reset">Reset</button>
+            <button class="btn btn-success ms-auto" type="button" id="addButton">Add product</button>
+        </div>
+    </form>
+
+    <div class="table-responsive bg-white shadow-sm rounded">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th class="text-end">Price</th>
+                <th>Created at</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span id="pageInfo" class="text-muted"></span>
+        <div class="btn-group">
+            <button id="previousButton" class="btn btn-outline-primary btn-sm" type="button">Previous</button>
+            <button id="nextButton" class="btn btn-outline-primary btn-sm" type="button">Next</button>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content" id="productForm" novalidate>
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="modalTitle">Product</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="formAlert" class="alert alert-danger d-none" role="alert"></div>
+                <div class="mb-3">
+                    <label class="form-label" for="name">Name</label>
+                    <input class="form-control" id="name" name="name" maxlength="100">
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3"
+                              maxlength="500"></textarea>
+                    <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="price">Price</label>
+                    <input class="form-control" id="price" name="price" type="number" min="0.01" step="0.01">
+                    <div class="invalid-feedback"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/products.js}"></script>
+</body>
+</html>
