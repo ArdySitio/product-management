@@ -1,0 +1,19 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/productdb}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+app:
+  jwt:
+    # Base secret for signing tokens (minimum 32 characters).
+    # When empty, a random one is generated on every start.
+    secret: ${JWT_SECRET:}
+    expiration: 1h
